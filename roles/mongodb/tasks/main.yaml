@@ -1,0 +1,30 @@
+- name: copy mongodb.repo file
+  copy: #module name for copying files
+    src: mongodb.repo
+    dest: /etc/yum.repos.d/mongodb.repo
+
+# - name: test the inventory variable
+#   debug:
+#     msg: "{{ app_name }}"
+
+- name: install mongodb
+  package: #module name for installing packages
+    name: mongodb-org
+    state: present
+
+- name: start mongodb service
+  service: #module name for starting services
+    name: mongod
+    state: started
+    enabled: yes
+
+- name: allow remote connections to mongodb
+  replace: #module name for replacing text in files
+    path: /etc/mongod.conf
+    regexp: '127.0.0.1'
+    replace: '0.0.0.0'
+
+- name: restart mongodb service
+  service: #module name for starting services
+    name: mongod
+    state: restarted
