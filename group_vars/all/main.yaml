@@ -1,2 +1,2 @@
 ansible_user: ec2-user
-ansible-pasword: DevOps321
+ansible-password: DevOps321
