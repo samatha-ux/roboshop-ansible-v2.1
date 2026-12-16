@@ -1,0 +1,3 @@
+- name: this is the dependencyrole
+  debug: 
+   msg: hii from example role as dependency
