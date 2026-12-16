@@ -15,6 +15,6 @@
     chdir: /app
 
 - name: move {{ component }} jar file
-  command: mv target/{{ component }} .jar {{ component }} .jar
+  command: mv target/{{ component }}.jar {{ component }}.jar
   args: # when we give command then will use arges means it will go that path
     chdir: /app
