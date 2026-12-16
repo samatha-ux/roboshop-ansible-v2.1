@@ -11,6 +11,6 @@ user_host: user.daws92.store
 cart_host: cart.daws92.store
 shipping_host: shipping.daws92.store
 payment_host: payment.daws92.store
-shipping_db_user: shipping
-# shipping_db_password: RoboShop@1
+shipping_db_user: "{{ vault_shipping_user }}"
+shipping_db_password: "{{ vault_shipping_password }}"
 mysql_host: mysql.daws92.store
