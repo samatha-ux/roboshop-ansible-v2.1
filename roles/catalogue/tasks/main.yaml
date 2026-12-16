@@ -1,21 +1,21 @@
 - name: application setup
   include_role:
-   name: common role
+   name: common
    tasks_from: app-setup
 
 - name: nodejs setup
   include_role:
-   name: common role
+   name: common
    task_from: nodejs
 
 - name: systemd setup 
   include_role:
-   name: common role
+   name: common
    task_from: systemd-setup
 
 - name: nodejs setup
   include_role:
-   name: common role
+   name: common 
    task_from: nodejs
   
 
@@ -104,7 +104,7 @@
    
 - name: restart application
   include_role:
-   name: common role
+   name: common
    task_from: restart
   
 
