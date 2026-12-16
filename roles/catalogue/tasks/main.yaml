@@ -1,8 +1,23 @@
 - name: application setup
   include_role:
-   name: common
+   name: common role
    tasks_from: app-setup
 
+- name: nodejs setup
+  include_role:
+   name: common role
+   task_from: nodejs
+
+- name: systemd setup 
+  include_role:
+   name: common role
+   task_from: systemd-setup
+
+- name: nodejs setup
+  include_role:
+   name: common role
+   task_from: nodejs
+  
 
 
 # - name: disable default nodejs
@@ -50,34 +65,34 @@
 #   community.general.npm: 
 #    path: /app
 
-# - name: copy ctalogue service
+# - name: copy catalogue service   ### created /roles/common roles/tasks/systemd-setup for this
 #   template:
-#    src: catalogue.service.j2
+#    src: catalogue.service.j2  ### created template for this
 #    dest: /etc/systemd/system/catalogue.service
     
-# - name: copy mongodb repo
-#   copy:
-#    src: mongodb.repo
-#    dest: /etc/yum.repos.d/mongo.repo
+- name: copy mongodb repo
+  copy:
+   src: mongodb.repo
+   dest: /etc/yum.repos.d/mongodb.repo
       
-# - name: install mongodb client
-#   dnf:
-#    name: mongodb-mongosh
-#    state: present
+- name: install mongodb client
+  dnf:
+   name: mongodb-mongosh
+   state: present
 
-# - name: check product loaded or not
-#   command: mongosh --host "{{mongodb_host}}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
-#   register: product_count
+- name: check product loaded or not
+  command: mongosh --host "{{mongodb_host}}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+  register: product_count
 
-# - name: print product_count
-#   debug:
-#    msg: "{{product_count}}"
+- name: print product_count
+  debug:
+   msg: "{{product_count}}"
 
-# - name: load the product
-#   shell: mongosh --host "{{mongodb_host}}" </app/db/master-data.js 
-#   when: product_count.stdout | int == 0
+- name: load the product
+  shell: mongosh --host "{{mongodb_host}}" </app/db/master-data.js 
+  when: product_count.stdout | int == 0
 
-# - name: daemon reload
+# - name: daemon reload #  ### created /roles/common roles/tasks/restart.yaml for this
 #   systemd_service:
 #    daemon_reload: true
 
@@ -86,9 +101,12 @@
 #    name: catalogue
 #    state: restarted
 #    enabled: yes
-
    
-
+- name: restart application
+  include_role:
+   name: common role
+   task_from: restart
+  
 
 
     

@@ -1,3 +1,0 @@
--  name: this is common role min task
-   debug:
-    msg: "hiii from  common role"

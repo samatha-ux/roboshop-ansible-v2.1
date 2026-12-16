@@ -3,3 +3,14 @@ ansible_password: "{{ vault_ansible_password }}"
 mysql_root_password: "{{ vault_mysql_root_password }}"
 rabbitmq_user: "{{ vault_rabbitmq_user }}"
 rabbitmq_password: "{{ vault_rabbitmq_password }}"
+mongodb_host: mongodb.daws92.store
+redis_host: redis.daws92.store
+catalogue_host: catalogue.daws92.store
+rabbitmq_host: rabbitmq.daws92.store
+user_host: user.daws92.store
+cart_host: cart.daws92.store
+shipping_host: shipping.daws92.store
+payment_host: payment.daws92.store
+shipping_db_user: shipping
+# shipping_db_password: RoboShop@1
+mysql_host: mysql.daws92.store
