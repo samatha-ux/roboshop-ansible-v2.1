@@ -6,17 +6,17 @@
 - name: nodejs setup
   include_role:
    name: common
-   task_from: nodejs
+   tasks_from: nodejs
 
 - name: systemd setup 
   include_role:
    name: common
-   task_from: systemd-setup
+   tasks_from: systemd-setup
 
 - name: nodejs setup
   include_role:
    name: common 
-   task_from: nodejs
+   tasks_from: nodejs
   
 
 
@@ -105,7 +105,7 @@
 - name: restart application
   include_role:
    name: common
-   task_from: restart
+   tasks_from: restart
   
 
 
