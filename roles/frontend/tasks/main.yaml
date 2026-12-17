@@ -28,7 +28,7 @@
   ansible.builtin.file:
    path: "{{ item.path }}"
    state: absent
-   loop: "{{ dir_contents.files }}"
+  loop: "{{ dir_contents.files }}"
 
 
 - name: download  application
