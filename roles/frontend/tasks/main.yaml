@@ -50,9 +50,10 @@
      template:
        src: roboshop.conf.j2
        dest: /etc/nginx/default.d/roboshop.conf
+     notify: restart nginx
 
-   - name: restart frontend
-     service:
-      name: nginx 
-      state: restarted
+  #  - name: restart frontend
+  #    service:
+  #     name: nginx 
+  #     state: restarted
     
